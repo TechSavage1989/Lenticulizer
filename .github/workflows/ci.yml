@@ -19,9 +19,13 @@ env:
   RELEASE_TAG: v3.0.0-alpha.35
   RELEASE_TITLE: Lenticulizer v3.0.0-alpha.35
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
-    runs-on: windows-latest
+    runs-on: ${{ vars.USE_SERVER2025 == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","Windows","server2025"]') || 'windows-latest' }}
     timeout-minutes: 60
     steps:
       - name: Check out source
