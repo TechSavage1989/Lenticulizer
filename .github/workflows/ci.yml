@@ -41,6 +41,9 @@ jobs:
 
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
+        env:
+          # The self-hosted runners are not admin and cannot write C:\Program Files\dotnet.
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}\dotnet
         with:
           dotnet-version: 10.0.400
 

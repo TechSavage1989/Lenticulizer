@@ -52,6 +52,8 @@ Static/source contract tests are useful but do not replace native Windows valida
 
 State clearly when Windows, WebView2, live Blender, GPU or printer testing was not performed.
 
+CI's `validate` job is routed by the shared runner picker, usually to the self-hosted Windows runners (SERVER2025*, BUILDVM01-*). Their service accounts are not admin, so tool installs must go to writable folders: `setup-dotnet` gets `DOTNET_INSTALL_DIR` under `runner.tool_cache` (it otherwise tries `C:\Program Files\dotnet` and fails).
+
 ## Root guard
 
 Run:
