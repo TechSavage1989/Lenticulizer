@@ -21,6 +21,10 @@ The first successful published release workflow was [run 41159999807](https://gi
 
 The v3.0.0-alpha.35 updater smoke-test prerelease was published after [successful Windows CI and publication run 41164311657](https://github.com/TechSavage1989/Lenticulizer/actions/runs/41164311657), with tag v3.0.0-alpha.35 pointing to `f1ee60256742fec11904d1f2edb0675ddf4a0b06`. All five GitHub assets were uploaded and the portable/source ZIP SHA-256 digests matched the CI log. It contains no changes to Alpha 34's corrected updater or installer. Actual native in-app upgrade and rollback remain to be tested.
 
+## Runners
+
+The `validate` job is routed by the shared runner picker, usually to the self-hosted Windows runners, whose service accounts are not administrators. `setup-dotnet` therefore installs into `<runner tool cache>\dotnet` (`DOTNET_INSTALL_DIR`), and Python comes from `scripts/install-python.ps1` (the pinned nuget.org CPython package, SHA-256 checked, unpacked into the tool cache) instead of `setup-python`, whose installer needs admin rights.
+
 ## Validation limits
 
 The Windows UI-check script and executable parity tests ran in CI. They do **not** prove a complete user-driven update experience. Real focus/timer/offline/rate-limit behavior, end-to-end updater download/install/relaunch/rollback, settings/shortcut persistence and live Blender viewport/render tests remain separate release gates. Do not claim they passed until performed.

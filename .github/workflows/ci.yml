@@ -41,13 +41,16 @@ jobs:
 
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
+        env:
+          # The self-hosted runners are not admin and cannot write C:\Program Files\dotnet.
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}\dotnet
         with:
           dotnet-version: 10.0.400
 
       - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
+        # Not setup-python: its python.org installer needs admin rights the self-hosted runners lack.
+        shell: powershell
+        run: .\scripts\install-python.ps1 -Version 3.13.17 -Sha256 dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5
 
       - name: Install Python validation dependencies
         run: python -m pip install -r validation/requirements.txt

@@ -52,6 +52,8 @@ Static/source contract tests are useful but do not replace native Windows valida
 
 State clearly when Windows, WebView2, live Blender, GPU or printer testing was not performed.
 
+CI's `validate` job is routed by the shared runner picker, usually to the self-hosted Windows runners (SERVER2025*, BUILDVM01-*). Their service accounts are not admin, so tool installs must go to writable folders: `setup-dotnet` gets `DOTNET_INSTALL_DIR` under `runner.tool_cache` (it otherwise tries `C:\Program Files\dotnet` and fails). `actions/setup-python` runs the python.org installer, which needs admin rights, so `scripts/install-python.ps1` puts the pinned nuget.org CPython (SHA-256 checked) into the tool cache instead; a new Python version needs its new hash.
+
 ## Root guard
 
 Run:
