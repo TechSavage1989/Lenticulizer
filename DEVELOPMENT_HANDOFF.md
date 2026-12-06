@@ -144,3 +144,7 @@ The Alpha 32 phase-test regression was caused by the test comparing fitted outpu
 6. Keep README, AGENTS and this handoff current, revalidate hosted CI, and publish future releases with exact artifacts/hashes.
 
 No server setup, Codex CLI automation, unattended workers, payment setup or API-account setup.
+
+## README layout
+
+The README moved to the shared showcase layout (docs/REPOSITORY_STANDARDS.md section 1) on Dec 6 2026: logo at docs/images/logo.png (converted from ui/assets/Lenticulizer.ico), badges, feature tiles, a 2x2 screenshot table with the rest in a collapsible block, and a Download table of the real asset names instead of versioned asset links. Docs-only; no version change.
